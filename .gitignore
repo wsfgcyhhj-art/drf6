@@ -1,0 +1,8 @@
+.venv/
+.env
+__pycache__/
+*.py[cod]
+*.sqlite3*
+.ruff_cache/
+.idea/
+.vscode/
