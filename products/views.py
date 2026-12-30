@@ -1,6 +1,8 @@
 from rest_framework import serializers
 from rest_framework.viewsets import ModelViewSet
 
+from common.validators import validate_product_age
+
 from .models import Product
 from .permissions import IsModerator, IsOwner
 
@@ -24,4 +26,5 @@ class ProductViewSet(ModelViewSet):
         return products
 
     def perform_create(self, serializer):
+        validate_product_age(self.request.auth)
         serializer.save(owner=self.request.user)

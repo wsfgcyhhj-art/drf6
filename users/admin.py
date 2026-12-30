@@ -8,7 +8,7 @@ from .models import User
 class CreateUserForm(BaseUserCreationForm):
     class Meta:
         model = User
-        fields = ("email", "phone_number")
+        fields = ("email", "phone_number", "birthdate")
 
 
 class EditUserForm(UserChangeForm):
@@ -25,7 +25,7 @@ class CustomUserAdmin(UserAdmin):
     list_display = ("email", "phone_number", "is_active", "is_staff", "is_superuser")
     search_fields = ("email", "phone_number")
     fieldsets = (
-        (None, {"fields": ("email", "phone_number", "password")}),
+        (None, {"fields": ("email", "phone_number", "birthdate", "password")}),
         (
             "Права",
             {
@@ -40,5 +40,16 @@ class CustomUserAdmin(UserAdmin):
         ),
     )
     add_fieldsets = (
-        (None, {"fields": ("email", "phone_number", "password1", "password2")}),
+        (
+            None,
+            {
+                "fields": (
+                    "email",
+                    "phone_number",
+                    "birthdate",
+                    "password1",
+                    "password2",
+                )
+            },
+        ),
     )

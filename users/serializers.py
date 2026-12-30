@@ -17,7 +17,7 @@ class RegistrationSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = ("id", "email", "phone_number", "password")
+        fields = ("id", "email", "phone_number", "birthdate", "password")
 
     def validate(self, attrs):
         validate_password(attrs["password"], User(email=attrs["email"]))
@@ -42,4 +42,5 @@ class LoginSerializer(serializers.Serializer):
 
 
 class TokenSerializer(serializers.Serializer):
-    token = serializers.CharField()
+    access = serializers.CharField()
+    refresh = serializers.CharField()

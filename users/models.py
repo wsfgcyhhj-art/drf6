@@ -42,6 +42,7 @@ class User(AbstractBaseUser, PermissionsMixin):
     phone_number = models.CharField(
         "Телефон", max_length=13, blank=True, validators=[phone_validator]
     )
+    birthdate = models.DateField("Дата рождения", null=True, blank=True)
     is_active = models.BooleanField("Активен", default=True)
     is_staff = models.BooleanField("Доступ в админку", default=False)
 

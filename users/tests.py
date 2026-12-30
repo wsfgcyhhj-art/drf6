@@ -5,8 +5,8 @@ from django.core.management import call_command
 from django.db import IntegrityError, transaction
 from django.test import TestCase
 from django.urls import reverse
-from rest_framework.authtoken.models import Token
 from rest_framework.test import APITestCase
+from rest_framework_simplejwt.tokens import AccessToken
 
 from .models import User
 
@@ -71,7 +71,9 @@ class AuthTests(APITestCase):
         self.assertTrue(user.check_password(self.data["password"]))
         login = self.client.post(reverse("login"), self.data, format="json")
         self.assertEqual(login.status_code, 200)
-        self.assertEqual(login.data, {"token": Token.objects.get(user=user).key})
+        access = AccessToken(login.data["access"])
+        self.assertEqual(str(access["user_id"]), str(user.pk))
+        self.assertIsNone(access["birthdate"])
 
     def test_invalid_phones(self):
         for phone in ("+998700123456", "99670012345", "9967001234567", "99670012345a"):
@@ -96,7 +98,6 @@ class AuthTests(APITestCase):
         self.assertEqual(self.client.post(reverse("login"), wrong).status_code, 400)
         User.objects.update(is_active=False)
         self.assertEqual(self.client.post(reverse("login"), self.data).status_code, 400)
-        self.assertFalse(Token.objects.exists())
 
     def test_swagger_forms(self):
         self.assertEqual(self.client.get(reverse("swagger")).status_code, 200)
