@@ -24,8 +24,20 @@ class CustomUserAdmin(UserAdmin):
     ordering = ("email",)
     list_display = ("email", "phone_number", "is_active", "is_staff", "is_superuser")
     search_fields = ("email", "phone_number")
+    readonly_fields = ("registration_source", "last_login")
     fieldsets = (
         (None, {"fields": ("email", "phone_number", "birthdate", "password")}),
+        (
+            "Профиль",
+            {
+                "fields": (
+                    "first_name",
+                    "last_name",
+                    "registration_source",
+                    "last_login",
+                )
+            },
+        ),
         (
             "Права",
             {

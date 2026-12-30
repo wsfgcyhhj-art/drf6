@@ -1,3 +1,4 @@
+from django.contrib.auth.models import update_last_login
 from drf_spectacular.utils import extend_schema
 from rest_framework.generics import CreateAPIView, GenericAPIView
 from rest_framework.response import Response
@@ -23,4 +24,6 @@ class LoginView(GenericAPIView):
     def post(self, request):
         serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        return Response(issue_tokens(serializer.validated_data["user"]))
+        user = serializer.validated_data["user"]
+        update_last_login(None, user)
+        return Response(issue_tokens(user))

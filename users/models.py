@@ -38,6 +38,17 @@ class UserManager(BaseUserManager):
 
 
 class User(AbstractBaseUser, PermissionsMixin):
+    class Source(models.TextChoices):
+        LOCAL = "local", "Локально"
+        GOOGLE = "google", "Google"
+
+    first_name = models.CharField("Имя", max_length=150, blank=True)
+    last_name = models.CharField("Фамилия", max_length=150, blank=True)
+    registration_source = models.CharField(
+        max_length=20, choices=Source.choices, default=Source.LOCAL, editable=False
+    )
+    google_id = models.CharField(max_length=255, unique=True, null=True, editable=False)
+
     email = models.EmailField(unique=True)
     phone_number = models.CharField(
         "Телефон", max_length=13, blank=True, validators=[phone_validator]
