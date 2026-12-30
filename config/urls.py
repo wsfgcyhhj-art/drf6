@@ -1,10 +1,16 @@
 from django.contrib import admin
-from django.urls import path
+from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
+from rest_framework.routers import SimpleRouter
 
+from products.views import ProductViewSet
 from users.views import LoginView, RegistrationView
 
+router = SimpleRouter()
+router.register("products", ProductViewSet, basename="product")
+
 urlpatterns = [
+    path("api/v1/", include(router.urls)),
     path("admin/", admin.site.urls),
     path("api/v1/users/register/", RegistrationView.as_view(), name="register"),
     path("api/v1/users/login/", LoginView.as_view(), name="login"),
